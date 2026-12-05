@@ -102,6 +102,22 @@ class HomeCatalogDefinitionTest {
             transportUrl = "https://example.test/manifest.json",
         ),
     )
+
+    @Test
+    fun `addon refresh signature changes when showInHome changes`() {
+        val addon = catalogAddon()
+        val hidden = addon.copy(
+            manifest = addon.manifest?.copy(
+                catalogs = addon.manifest!!.catalogs.map { it.copy(showInHome = false) },
+            ),
+        )
+
+        assertNotEquals(
+            buildAddonCatalogRefreshSignature(listOf(addon)),
+            buildAddonCatalogRefreshSignature(listOf(hidden)),
+        )
+    }
+
     @Test
     fun `showInHome only controls home rows while preserving catalog descriptors`() {
         val addon = ManagedAddon(
@@ -125,5 +141,4 @@ class HomeCatalogDefinitionTest {
         assertEquals(listOf("hidden-movies", "visible-movies", "visible-series"), addon.manifest!!.catalogs.map { it.id })
         assertEquals(listOf("visible-movies", "visible-series"), buildHomeCatalogDefinitions(listOf(addon)).map { it.catalogId })
     }
-
 }

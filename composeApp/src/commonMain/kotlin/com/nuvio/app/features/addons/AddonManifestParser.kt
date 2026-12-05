@@ -113,7 +113,7 @@ internal object AddonManifestParser {
         (this[name] as? JsonArray) ?: JsonArray(emptyList())
 
     private fun JsonObject.boolean(name: String, defaultValue: Boolean = false): Boolean =
-        this[name]?.jsonPrimitive?.booleanOrNull ?: defaultValue
+        (this[name] as? JsonPrimitive)?.booleanOrNull ?: defaultValue
 
     private fun JsonObject.int(name: String): Int? =
         this[name]?.jsonPrimitive?.contentOrNull?.toIntOrNull()

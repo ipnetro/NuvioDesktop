@@ -37,7 +37,12 @@ fun buildAddonCatalogRefreshSignature(addons: List<ManagedAddon>): List<String> 
         signature.addAddon(addon)
         addon.manifest?.let { manifest ->
             signature.addManifest(manifest)
-            manifest.catalogs.forEach(signature::addCatalog)
+            manifest.catalogs.forEach { catalog ->
+                signature.addCatalog(catalog)
+                // Kept out of addCatalog so the per-row cache keys stay stable; it only decides
+                // whether a row exists, so a change here must still rebuild the home.
+                signature.add(catalog.showInHome)
+            }
         }
         signature.value()
     }.sorted()
